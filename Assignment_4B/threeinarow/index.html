@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Three In A Row</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="page">
+    <header class="hero">
+      <div>
+        <h1>Three In A Row</h1>
+        <p>Pure JavaScript DOM version using remote JSON puzzle data.</p>
+      </div>
+      <div class="status-panel">
+        <p><strong>Moves:</strong> <span id="moveCount">0</span></p>
+        <p><strong>Timer:</strong> <span id="timer">00:00</span></p>
+        <p><strong>Best:</strong> <span id="bestScore">--</span></p>
+      </div>
+    </header>
+
+    <section class="controls card">
+      <div class="control-group">
+        <label for="puzzleSource">Puzzle Source</label>
+        <select id="puzzleSource">
+          <option value="sample">Sample 6x6</option>
+          <option value="random">Random Size</option>
+          <option value="6x6">Random 6x6</option>
+          <option value="8x8">Random 8x8</option>
+          <option value="10x10">Random 10x10</option>
+          <option value="12x12">Random 12x12</option>
+          <option value="14x14">Random 14x14</option>
+        </select>
+      </div>
+
+      <div class="control-group">
+        <label for="themePicker">Theme</label>
+        <select id="themePicker">
+          <option value="classic">Classic</option>
+          <option value="ocean">Ocean</option>
+          <option value="forest">Forest</option>
+          <option value="sunset">Sunset</option>
+        </select>
+      </div>
+
+      <div class="button-row">
+        <button id="loadPuzzleBtn" type="button">Load Puzzle</button>
+        <button id="checkPuzzleBtn" type="button">Check Puzzle</button>
+        <button id="hintBtn" type="button">Hint</button>
+        <button id="saveBtn" type="button">Save</button>
+        <button id="resumeBtn" type="button">Resume</button>
+        <button id="resetBtn" type="button">Reset</button>
+      </div>
+
+      <div class="options-row">
+        <label><input type="checkbox" id="showErrorsChk" /> Show incorrect squares</label>
+      </div>
+    </section>
+
+    <section class="game-area card">
+      <p id="message" class="message">Loading puzzle...</p>
+      <div id="boardWrap" class="board-wrap" aria-live="polite"></div>
+      <div class="legend">
+        <span><span class="swatch neutral"></span> Empty</span>
+        <span><span class="swatch state1"></span> State 1</span>
+        <span><span class="swatch state2"></span> State 2</span>
+        <span><span class="swatch fixed"></span> Original / Locked</span>
+        <span><span class="swatch error"></span> Incorrect</span>
+      </div>
+    </section>
+  </main>
+
+  <script src="main.js"></script>
+</body>
+</html>
